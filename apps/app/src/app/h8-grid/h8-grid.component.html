@@ -1,0 +1,46 @@
+<div class="flex justify-between place-items-center pb-3">
+  <div class="space-x-5">
+    <span class="font-medium text-lg">{{ reportTitle }}</span>
+    <span>Total {{ recordName || 'rows' }} : {{ gridLength }}</span>
+  </div>
+  <div class="flex">
+    <span
+      class="bg-card mr-2 px-3 py-1 border border-gray-400 flex justify-start place-items-center rounded-full pl-3"
+    >
+      <mat-icon class="text-gray-400 mt-1" style="font-size: 20px"
+        >search</mat-icon
+      >
+      <input
+        class="px-1 border-0 outline-none bg-transparent"
+        placeholder="Search.."
+        (keyup)="quickFilterChanged()"
+        type="search..."
+        [(ngModel)]="searchValue"
+      />
+    </span>
+    <span>
+      <button mat-stroked-button>
+        <mat-icon class="text-gray-600" style="font-size: 18px"
+          >settings</mat-icon
+        >
+      </button>
+    </span>
+  </div>
+</div>
+<ag-grid-angular
+  [ngClass]="style"
+  [columnDefs]="columnDefinitions"
+  [rowData]="rowData"
+  [gridOptions]="gridOptions"
+  [localeText]="localeText"
+  [rowSelection]="rowSelection"
+  [sideBar]="sideBar"
+  [rowGroupPanelShow]="rowGroupPanel"
+  [getContextMenuItems]="getContextMenuItems"
+  [domLayout]="domLayout"
+  [paginationPageSize]="paginationSize"
+  [enableRangeSelection]="enableRangeSelection"
+  [allowContextMenuWithControlKey]="allowContextMenuWithControlKey"
+  (gridReady)="OnGridReady($event)"
+  (selectionChanged)="onSelectionChanged($event)"
+></ag-grid-angular>

@@ -1,0 +1,54 @@
+@use "~ag-grid-community/styles" as ag;
+@use "./theme1-styles.scss";
+// @use "./theme1-styles-dark.scss";
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-alpine.css';
+
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: dinNext;
+  src: url(./assets/DIN-Next-LT-Pro-Regular.ttf);
+}
+
+h1{
+  font-family:dinNext;
+  color:'red'
+}
+
+:root{
+--color-theme-primary : rgb(101, 88, 245);
+--color-theme-secondary:rgba(195, 207, 217,0.5);
+--color-theme-background: rgb(255,255,255);
+--font-size:12px;
+--font-family: 'dinNext';
+--icon-size: 12px;
+--grid-size: 5px;
+}
+
+
+
+
+
+/* You can add global styles to this file, and also import other style files */
+
+html, body {
+  height: 100%;
+  width: 100%;
+  padding: 5px;
+  font-family: "dinNext";
+  font-size: 13px;;
+
+  // font-family: "Inter";
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+
+body{
+  font-family: "dinNext";
+
+}

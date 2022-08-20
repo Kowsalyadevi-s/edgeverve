@@ -1,0 +1,29 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": ["es2017", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@h8/grid-core": ["libs/grid-core/src/index.ts"],
+      "@h8/web": ["libs/web/src/index.ts"],
+      "@tailwind-npm-tryout/grid": ["libs/grid/src/index.ts"],
+      "@tailwind-npm-tryout/grid-poc": ["libs/grid-poc/src/index.ts"],
+      "@tailwind-npm-tryout/tailwind": ["libs/tailwind/src/index.ts"],
+      "@tailwind-npm-tryout/tailwindcss-property": [
+        "libs/tailwindcss-property/src/index.ts"
+      ]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

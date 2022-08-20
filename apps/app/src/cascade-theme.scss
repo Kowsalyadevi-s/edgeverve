@@ -1,0 +1,42 @@
+@use "~ag-grid-community/styles" as ag;
+
+
+@include ag.grid-styles((
+  theme: hash8-theme1-dark,
+  extend-theme: alpine,
+  grid-size:6px,
+  font-size:13px,
+  // background-color:rgb(255, 0, 0),
+  row-border-color: rgba(158, 158, 158, 0.1),
+  row-hover-color: rgba(158, 158, 158, 0.1),
+  odd-row-background-color: rgb(255, 0, 0),
+
+  checkbox-checked-color: #2661ad,
+  control-panel-background-color:rgb(255,255,255),
+  side-bar-panel-width: 300px
+));
+
+.ag-theme-hash8-theme1-dark{
+  font-family: "Helvetica";
+  --ag-background-color: rgb(255, 5, 5);
+
+}
+
+.ag-theme-hash8-theme1-dark .ag-header {
+  font-family: Helvetica;
+  background-color: rgb(255,255,255);
+
+}
+
+.ag-theme-hash8-theme1-dark .ag-header-cell {
+  font-weight:normal;
+  font-size: 14px;
+
+}
+.ag-theme-hash8-theme1-dark .ag-header-cell {
+  text-transform: capitalize;
+}
+
+
+
+

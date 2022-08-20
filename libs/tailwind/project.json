@@ -1,0 +1,27 @@
+{
+  "projectType": "library",
+  "sourceRoot": "libs/tailwind/src",
+  "prefix": "tailwind-npm-tryout",
+  "targets": {
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": [
+        "coverage/libs/tailwind"
+      ],
+      "options": {
+        "jestConfig": "libs/tailwind/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/tailwind/**/*.ts",
+          "libs/tailwind/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}

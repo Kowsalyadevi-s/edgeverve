@@ -1,0 +1,42 @@
+{
+  "projectType": "library",
+  "sourceRoot": "libs/grid-core/src",
+  "prefix": "tailwind-npm-tryout",
+  "targets": {
+    "build": {
+      "executor": "@nrwl/angular:package",
+      "outputs": ["dist/libs/grid-core"],
+      "options": {
+        "project": "libs/grid-core/ng-package.json",
+        "tailwindConfig": "libs/grid-core/tailwind.config.js"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/grid-core/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/grid-core/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/libs/grid-core"],
+      "options": {
+        "jestConfig": "libs/grid-core/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/grid-core/**/*.ts",
+          "libs/grid-core/**/*.html"
+        ]
+      }
+    }
+  },
+  "tags": []
+}

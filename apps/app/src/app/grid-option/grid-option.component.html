@@ -1,0 +1,75 @@
+<div class="font-lg">Grid</div>
+
+<ng-container *ngIf="field === 'vehicleName'">
+  <div class="flex justify-between">
+    <span class="underline">{{ value }}</span>
+    <mat-icon class="text-base pt-1">{{ icon }}</mat-icon>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="field === 'service'">
+  <div *ngIf="value === 'OVERDUE'">
+    <span class="text-red-600">
+      <mat-icon class="text-sm pt-2">{{ icon }}</mat-icon>
+      {{ value }}
+    </span>
+  </div>
+
+  <div *ngIf="value === 'DUE SOON'">
+    <span class="text-orange-600">
+      <mat-icon class="text-sm pt-2">{{ icon }}</mat-icon>
+      {{ value }}
+    </span>
+  </div>
+
+  <div *ngIf="value === 'OK'">
+    <span class="text-green-600">
+      <mat-icon class="text-sm pt-2">{{ icon }}</mat-icon>
+      {{ value }}
+    </span>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="field === 'location'">
+  <span class="underline cursor-pointer" (click)="overlay()">{{ value }}</span>
+</ng-container>
+
+<ng-container *ngIf="field === 'accountName'">
+  <!-- {{ value }} -->
+  <!-- <tailwind-npm-tryout-label
+    [label]="value"
+    [color]="value | state: 'accountName'"
+  ></tailwind-npm-tryout-label> -->
+</ng-container>
+
+<ng-container *ngIf="field === 'actions'">
+  <!-- {{ value }} -->
+  <!-- <tailwind-npm-tryout-label
+    [label]="value"
+    [color]="value | state: 'accountName'"
+  ></tailwind-npm-tryout-label> -->
+</ng-container>
+
+<ng-container *ngIf="field === 'actions'">
+  <div>
+    <button mat-raised-button>
+      <mat-icon class="text-gray-500 text-sm">more_vert</mat-icon>
+    </button>
+    <!-- <mat-menu #menu="matMenu">
+      <button mat-menu-item>Edit</button>
+    </mat-menu> -->
+  </div>
+</ng-container>
+
+<!-- <ng-container *ngIf="field === 'status'">
+  <div>
+    <span
+      class="rounded px-2 py-1 font-medium text-xs"
+      fxFlex="none"
+      [ngClass]="class"
+      [style.color]="stateProps.color"
+    >
+      {{ value }}
+    </span>
+  </div>
+</ng-container> -->

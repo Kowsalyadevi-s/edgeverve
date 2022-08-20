@@ -1,0 +1,145 @@
+<!-- <div class="flex justify-end">
+  <div>
+    <button mat-button [matMenuTriggerFor]="menu">
+      <mat-icon class="text-base">settings</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu">
+      <div *ngFor="let menu of menuOptions">
+        <button mat-menu-item (click)="changeTheme(menu.value)">
+          {{ menu.label }}
+        </button>
+      </div>
+    </mat-menu>
+  </div>
+</div> -->
+
+<div class="space-y-3 pt-2 pb-2">
+  <div class="flex justify-between">
+    <div>
+      <mat-button-toggle-group>
+        <mat-button-toggle value="internal">Internal</mat-button-toggle>
+        <mat-button-toggle value="external">External</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+    <div>
+      <div
+        class="text-white py-1 px-16 rounded-sm"
+        style="background-color: rgb(101, 88, 245)"
+      >
+        <span class="text-2xl pr-3">+</span
+        ><span class="">Send Invitation</span>
+      </div>
+      <!-- <button mat-flat-button color="rgb(101, 88, 245)">
+        + Send Invitation
+      </button> -->
+    </div>
+  </div>
+
+  <div>
+    <mat-button-toggle-group>
+      <mat-button-toggle value="outgoingShares"
+        >Outgoing Shares (Shared with others)</mat-button-toggle
+      >
+      <mat-button-toggle value="incomingShares"
+        >Incoming Shares (Shared with others)</mat-button-toggle
+      >
+    </mat-button-toggle-group>
+  </div>
+</div>
+
+<ng-container *ngIf="showGrid">
+  <ag-grid-angular
+    style="width: 100%"
+    class=""
+    [ngClass]="themeClass"
+    [columnDefs]="columnDefs"
+    [rowData]="rowData"
+    rowSelection="single"
+    (gridReady)="onGridReady($event)"
+    [gridOptions]="gridOptions"
+    [enableRangeSelection]="true"
+    [allowContextMenuWithControlKey]="true"
+  ></ag-grid-angular>
+</ng-container>
+
+<div class="flex justify-between place-items-center">
+  <div class="p-2">
+    <h1 class="font-medium text-lg">Tank Share</h1>
+  </div>
+  <div class="p-2 flex">
+    <span
+      class="bg-card mr-2 px-1 py-1 border border-gray-400 flex justify-start place-items-center rounded-full px-2 pl-3 w-[240px]"
+    >
+      <mat-icon class="text-gray-400 mt-1" style="font-size: 20px"
+        >search</mat-icon
+      >
+      <input
+        class="px-1 border-0 outline-none bg-transparent"
+        placeholder="Search.."
+        (keyup)="onQuickFilterChanged()"
+        type="search..."
+        [(ngModel)]="searchValue"
+      />
+    </span>
+    <span>
+      <button mat-stroked-button [matMenuTriggerFor]="menu">
+        <mat-icon class="text-gray-600" style="font-size: 18px"
+          >settings</mat-icon
+        >
+      </button>
+      <mat-menu #menu="matMenu">
+        <div *ngFor="let menu of menuOptions">
+          <button mat-menu-item (click)="changeTheme(menu.value)">
+            {{ menu.label }}
+          </button>
+        </div>
+      </mat-menu>
+
+      <!-- <button mat-stroked-button>
+        <mat-icon class="text-gray-600" style="font-size: 18px"
+          >settings</mat-icon
+        >
+      </button> -->
+    </span>
+  </div>
+</div>
+
+<!--Tank Share -->
+<ag-grid-angular
+  style="width: 100%"
+  [ngClass]="themeClass"
+  [columnDefs]="columnDefinition"
+  [rowData]="gridRowData"
+  [sideBar]="sideBar"
+  [localeText]="localeText"
+  rowSelection="single"
+  domLayout="autoHeight"
+  (gridReady)="onGridReady($event)"
+  (selectionChanged)="onSelectionChanged($event)"
+  [gridOptions]="gridOptions"
+  [enableRangeSelection]="true"
+  [allowContextMenuWithControlKey]="true"
+  [statusBar]="statusBar"
+></ag-grid-angular>
+
+<ng-container *ngIf="showCascadeReport && showData">
+  <h1 class="pt-12 px-2 font-medium text-lg">Access Control Policies (ACP)</h1>
+  <ag-grid-angular
+    style="width: 100%"
+    class="pt-5"
+    [ngClass]="themeClass"
+    [columnDefs]="cascadeColumnDef"
+    [rowData]="cascadeRowData"
+    domLayout="autoHeight"
+    [statusBar]="statusBar"
+    rowSelection="single"
+    [gridOptions]="gridOptions"
+    (gridReady)="onGridReady($event)"
+    [enableRangeSelection]="true"
+    [allowContextMenuWithControlKey]="true"
+  ></ag-grid-angular>
+</ng-container>
+
+<ng-container *ngIf="showNoData && !showData">
+  <div class="w-full bg-white text-center h-20 pt-12">No Data Found</div>
+</ng-container>

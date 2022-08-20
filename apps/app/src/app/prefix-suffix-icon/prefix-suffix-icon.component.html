@@ -1,0 +1,12 @@
+<div>
+  <span *ngIf="icon" class="font-normal"
+    ><mat-icon class="text-sm pt-2">{{ icon }}</mat-icon></span
+  >
+  <span *ngIf="prefix"
+    ><span class="pr-1">{{ prefix }}</span></span
+  >
+  <span>{{ value }}</span>
+  <span *ngIf="suffix"
+    ><span class="pl-1"> {{ suffix }}</span></span
+  >
+</div>

@@ -1,0 +1,32 @@
+<div>
+  <button mat-button [matMenuTriggerFor]="menu">
+    <mat-icon class="text-base">more_horiz</mat-icon>
+  </button>
+  <mat-menu class="custom-class" #menu="matMenu">
+    <div *ngFor="let menu of menuOptions">
+      <ng-container *ngIf="menu.label !== 'Revoke invitation'">
+        <button mat-menu-item [routerLink]="[menu.routerLink]">
+          <span *ngIf="menu.icon"
+            ><mat-icon class="text-base mt-1">{{ menu.icon }}</mat-icon></span
+          ><span style="font-weight: 400; font-size: 12px">{{
+            menu.label
+          }}</span>
+        </button>
+      </ng-container>
+      <ng-container *ngIf="menu.label === 'Revoke invitation'">
+        <button
+          mat-menu-item
+          [routerLink]="[menu.routerLink]"
+          class="text-red-600"
+        >
+          <span *ngIf="menu.icon" class="text-red-600"
+            ><span class="pr-4 ml-1 text-md">x</span
+            ><span style="font-weight: 400; font-size: 12px">{{
+              menu.label
+            }}</span></span
+          >
+        </button>
+      </ng-container>
+    </div>
+  </mat-menu>
+</div>
